@@ -9,7 +9,7 @@
 | `system` | usbutils, btop, lm_sensors, mission-center, s-tui, disk tools, Wi-Fi tools, speedtest |
 | `internet` | ungoogled-chromium, Thunderbird, Discord (+ Canary), Proton VPN/Pass, nzbget, motrix, wget |
 | `office` | OnlyOffice, zathura, TeX Live, poppler, glow, pandoc, ispell, calculators, ledger |
-| `multimedia` | OpenNOW, mpv, yt-dlp, audacity, PipeWire tools (pavucontrol, easyeffects, qpwgraph, crosspipe), GIMP, upscayl, ffmpeg |
+| `multimedia` | OpenNOW, mpv, yt-dlp, audacity, PipeWire tools (pavucontrol, easyeffects, qpwgraph, crosspipe), upscayl, ffmpeg |
 | `android` | android-tools, scrcpy, droidcam |
 | `desktop` | clipboard, screenshots, brightness, X11 tools, Catppuccin GTK theme |
 | `archives` | zip, unzip, 7-Zip, unrar, atool |

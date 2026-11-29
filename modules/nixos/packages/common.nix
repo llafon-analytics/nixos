@@ -121,7 +121,6 @@ let
       easyeffects
       qpwgraph
       crosspipe # Graphical audio routing tool
-      gimp-with-plugins
       upscayl
       feh
       v4l-utils
