@@ -214,3 +214,17 @@ review_after = 2026-12-06
 resolved = 2026-11-29
 last_challenged = 2026-11-29
 history = ["2026-11-06 : créé après la casse de Discord (bundle web.72656029554c0370.js). Revue rapprochée demandée par l'utilisateur : à retirer dès que nixpkgs suit.", "2026-11-29 : challengé ; removal_test échoue (nixpkgs-unstable verrouillé = 1.15.11). Gardé, à revérifier juste après la mise à jour du lock prévue par l'utilisateur.", "2026-11-29 : résolu après mise à jour du lock : nixpkgs-unstable fournit vencord 1.15.17 ; override et `inherit vencord;` supprimés."]
+
+[[fix]]
+id = "deno-stable-rusty-v8"
+title = "deno pris sur nixpkgs-unstable (rusty-v8 cassé sur 26.05)"
+status = "active"
+hosts = ["desktop", "laptop"]
+files = ["modules/nixos/packages/common.nix"]
+reason = "Sur nixos-26.05 (lock du 2026-11-29), rusty-v8 150.4.0 échoue au build (gn : « Assignment had no effect » dans gcc_toolchain.gni) ; deno 2.9.8 n'est donc pas en cache et la compilation locale échoue aussi. yt-dlp (et le wrapper mpv qui l'embarque) en dépendent. Cassé par NixOS/nixpkgs#580339."
+removal_condition = "La correction (revert NixOS/nixpkgs#594454) a atteint nixos-26.05 et le lock est mis à jour : deno stable de nouveau en cache."
+removal_test = "p=$(nix eval --raw --inputs-from . nixpkgs#deno.outPath) && curl -sf -o /dev/null \"https://cache.nixos.org/$(basename \"$p\" | cut -c1-32).narinfo\""
+upstream = "https://github.com/NixOS/nixpkgs/issues/594759"
+added = 2026-11-29
+review_after = 2026-12-06
+history = ["2026-11-29 : créé après l'échec du rebuild desktop (rusty-v8, exit 101). Fix en amont dans #594454, en attente de passage par Hydra sur 26.05."]

@@ -183,5 +183,10 @@ let
   };
 in
 {
+  # TEMP-FIX(deno-stable-rusty-v8): rusty-v8 fails to build on nixos-26.05 (gn "Assignment had
+  # no effect"), so deno is missing from the binary cache; yt-dlp and mpv's wrapper need it.
+  # Unstable ships the same deno 2.9.8, already cached.
+  nixpkgs.overlays = [ (_: _: { inherit (pkgs-unstable) deno; }) ];
+
   environment.systemPackages = lib.concatLists (lib.attrValues groups);
 }
