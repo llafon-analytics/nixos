@@ -8,7 +8,3 @@ Home Manager partage (`useGlobalPkgs`).
 Applique `overlays/patches/droidcam-transform-buffer.patch` à `droidcam` : corrige la fuite du
 buffer alloué par `tjTransform` à chaque image quand une rotation est active.
 Fix temporaire `droidcam-transform-buffer`.
-
-## `inputs.millennium.overlays.default`
-
-Expose `pkgs.millennium-steam`, utilisé par `programs.steam.package`.

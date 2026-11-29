@@ -12,7 +12,7 @@ récente que nixpkgs quand le client web de Discord casse l'ancienne (fix tempor
 
 ## Jeux (`modules/nixos/gaming/default.nix`)
 
-Steam (paquet Millennium), Gamescope, GameMode, Lutris et une liste d'outils pris volontairement
+Steam, Gamescope, GameMode, Lutris et une liste d'outils pris volontairement
 sur `pkgs-unstable` (Wine, Proton, MangoHud, Heroic, PrismLauncher, lsfg-vk…).
 
 ## Paquets par host

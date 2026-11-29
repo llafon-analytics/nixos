@@ -12,7 +12,7 @@ nixpkgs' when Discord's web client breaks the older one (temporary fix `vencord-
 
 ## Gaming (`modules/nixos/gaming/default.nix`)
 
-Steam (Millennium package), Gamescope, GameMode, Lutris and a list of tools deliberately taken from
+Steam, Gamescope, GameMode, Lutris and a list of tools deliberately taken from
 `pkgs-unstable` (Wine, Proton, MangoHud, Heroic, PrismLauncher, lsfg-vk…).
 
 ## Per-host packages

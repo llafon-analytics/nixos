@@ -43,10 +43,6 @@
       url = "github:sadjow/claude-code-nix";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
-    millennium = {
-      url = "github:SteamClientHomebrew/Millennium/next?dir=packages/nix";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     # Caelestia builds on quickshell (git), which tracks nixos-unstable; pinning it to
     # stable 26.05 is the likeliest way to break the build.
     caelestia-shell = {

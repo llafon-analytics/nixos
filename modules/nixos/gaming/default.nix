@@ -32,7 +32,6 @@ in
 
   programs.steam = {
     enable = true;
-    package = pkgs.millennium-steam;
     extest.enable = true; # Fixes invisible/desync cursor with Steam Input "As Mouse" on Wayland
     # Ports stay closed on the LAN: everything goes through Tailscale.
     remotePlay.openFirewall = false;

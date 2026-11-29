@@ -15,7 +15,7 @@ modules (Stylix, Home Manager, nix-index-database) and the following modules:
 | `desktop/` | Hyprland, hyprlock, PipeWire, fonts, Stylix, XDG portals, apps (KDE Connect, Emacs, Yazi…) |
 | `desktop/keyring.nix` | gnome-keyring (Secret Service), Seahorse, `secret-tool`; KWallet-PAM disabled on `login` |
 | `printing.nix` | CUPS, Avahi (mDNS), IPP-over-USB |
-| `gaming/` | Steam (Millennium), Gamescope, GameMode, gaming packages, Wolf udev rules |
+| `gaming/` | Steam, Gamescope, GameMode, gaming packages, Wolf udev rules |
 | `hardware/logitech.nix` | Logitech devices + Solaar |
 | `packages/common.nix` | shared system packages, by domain |
 

@@ -8,7 +8,3 @@ Manager shares (`useGlobalPkgs`).
 Applies `overlays/patches/droidcam-transform-buffer.patch` to `droidcam`: fixes the leak of the
 buffer allocated by `tjTransform` on every frame when a rotation is active.
 Temporary fix `droidcam-transform-buffer`.
-
-## `inputs.millennium.overlays.default`
-
-Exposes `pkgs.millennium-steam`, used by `programs.steam.package`.

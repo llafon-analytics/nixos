@@ -14,7 +14,6 @@
 | `codex-cli-nix` | `github:sadjow/codex-cli-nix` | `codex` package, follows `nixpkgs-unstable` |
 | `claude-code-nix` | `github:sadjow/claude-code-nix` | `claude` package, follows `nixpkgs-unstable` |
 | `caelestia-shell` | `github:caelestia-dots/shell` | Caelestia shell (bar, launcher, lockscreen), follows `nixpkgs-unstable` |
-| `millennium` | `github:SteamClientHomebrew/Millennium/next?dir=packages/nix` | overlay and Millennium-patched Steam package |
 | `zen-browser` | `github:0xc000022070/zen-browser-flake` | browser package and Home Manager module (beta channel, follows `nixpkgs-unstable`) |
 | `nix-index-database` | `github:nix-community/nix-index-database` | prebuilt weekly nix-index database for comma and command-not-found, follows `nixpkgs` |
 | `catppuccin-zen` | `github:catppuccin/zen-browser` (non-flake) | Catppuccin Latte CSS and logo, Pink accent, for Zen |
@@ -40,14 +39,3 @@ or read `flake.lock` directly.
 - The shared `modules/home/zen-browser.nix` module enables Zen through Home Manager and applies Catppuccin Latte with the Pink accent.
 - Zen alone uses `nixpkgs-unstable`, as its flake recommends for compatibility with recent Firefox versions.
 - The CSS and `zen-logo-latte.svg` come straight from the locked `catppuccin-zen` input; nothing is downloaded when the browser starts.
-
-## Tracked fixes
-
-### Millennium
-
-- Official source: <https://docs.steambrew.app/users/getting-started/installation>
-- NixOS megathread: <https://github.com/SteamClientHomebrew/Millennium/issues/551>
-- Applied fix: `millennium.inputs.nixpkgs.follows = "nixpkgs-unstable";`.
-- Reason: the NixOS megathread recommends Millennium's `next` branch. Making Millennium follow `nixpkgs-unstable` keeps its packaging on a recent base without moving the whole stable system.
-- Local workaround removed: the `overlays/millennium-compat.nix` overlay and the local copy of the packaging were dropped in favour of the official packaging.
-- Maintenance note: use the `next` branch and, after adding or updating this input, update the lock with `nix flake update millennium`.
