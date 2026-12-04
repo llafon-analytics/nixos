@@ -3,8 +3,5 @@
 La liste est dans `overlays/default.nix` ; elle est appliquée au jeu de paquets du système, que
 Home Manager partage (`useGlobalPkgs`).
 
-## `overlays/droidcam-transform-buffer.nix`
-
-Applique `overlays/patches/droidcam-transform-buffer.patch` à `droidcam` : corrige la fuite du
-buffer alloué par `tjTransform` à chaque image quand une rotation est active.
-Fix temporaire `droidcam-transform-buffer`.
+Elle est vide pour l'instant. Un overlay correctif est un fix temporaire : il doit avoir son
+entrée dans `temp-fixes.toml` et un marqueur `TEMP-FIX(<id>)`.

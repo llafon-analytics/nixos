@@ -101,14 +101,15 @@ history = ["2026-10-17 : entrée créée lors de l'audit.", "2026-10-23 : retir�
 [[fix]]
 id = "droidcam-transform-buffer"
 title = "Patch de fuite mémoire tjTransform dans droidcam"
-status = "active"
+status = "resolved"
 hosts = ["desktop", "laptop"]
 files = ["overlays/droidcam-transform-buffer.nix"]
 reason = "process_frame() perd le buffer alloué par tjTransform à chaque image quand une rotation est active."
 removal_condition = "Le correctif est intégré dans droidcam upstream / nixpkgs (le patch ne s'applique plus)."
 added = 2026-10-15
 review_after = 2027-01-15
-history = ["2026-10-17 : entrée créée lors de l'audit."]
+resolved = 2026-12-04
+history = ["2026-10-17 : entrée créée lors de l'audit.", "2026-12-04 : résolu au passage à nixos-26.11 : le patch ne s'applique plus, droidcam 2.1.7 préalloue le buffer de tjTransform (TJFLAG_NOREALLOC) et le libère au nettoyage. Overlay et patch supprimés."]
 
 [[fix]]
 id = "thunderbird-onnx-cpu"
