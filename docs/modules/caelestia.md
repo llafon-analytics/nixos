@@ -34,6 +34,13 @@ couleurs sont calculées par le CLI, pas un fichier déclaratif. Il est donc ré
 caelestia scheme set -n catppuccin -f latte -m light
 ```
 
+Le schéma `catppuccin/latte` livré par caelestia-cli est un remix Material You (son
+« pink » est bleu). Le paquet est donc patché (fix temporaire `caelestia-latte-palette`) :
+les couleurs nommées reprennent la vraie palette Latte, et l'accent (`primary`, utilisé
+par le workspace actif et le titre de la fenêtre active) est le vrai Pink `ea76cb`, avec
+`base` (`eff1f5`) pour les icônes posées dessus. Les rôles « container » restent les roses
+pâles générés par Caelestia à partir de `ea76cb`.
+
 !!! warning "Cohabitation avec Stylix"
     Laissé à ses valeurs par défaut, le CLI Caelestia réécrit `gtk.css`, les couleurs
     Hyprland, `btop.conf` et les séquences de couleurs du terminal à **chaque**
