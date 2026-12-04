@@ -279,7 +279,7 @@ if [[ $ACTION == "toggle" ]]; then
       break
     }
   done
-  if ((!any_active)); then
+  if ((! any_active)); then
     for id in "${IN_IDS[@]}"; do
       if $INPUT_VOLUME; then
         v="$(get_vol "$id" || echo "1.00")"

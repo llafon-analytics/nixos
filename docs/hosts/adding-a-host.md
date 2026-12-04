@@ -40,7 +40,7 @@ nixos-generate-config --show-hardware-config > hosts/<host>/hardware.nix
   # Ports ouverts uniquement via Tailscale.
   networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ ];
 
-  system.stateVersion = "26.05"; # release de la première installation
+  system.stateVersion = "26.11"; # release de la première installation
 }
 ```
 

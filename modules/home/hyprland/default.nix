@@ -24,7 +24,7 @@
   programs.rofi = {
     enable = true;
     package = pkgs.rofi;
-    extraConfig = {
+    settings = {
       modi = "window";
       icon-theme = "Oranchelo";
       show-icons = true;

@@ -4,10 +4,10 @@
 
 | Input | Source | Main use |
 |---|---|---|
-| `nixpkgs` | `github:nixos/nixpkgs/nixos-26.05` | default stable base for packages/modules |
+| `nixpkgs` | `github:nixos/nixpkgs/nixos-26.11` | default stable base for packages/modules |
 | `nixpkgs-unstable` | `github:NixOS/nixpkgs/nixpkgs-unstable` | explicit fast-moving exceptions, mostly gaming/compatibility |
-| `home-manager` | `github:nix-community/home-manager/release-26.05` | user configuration, follows `nixpkgs` |
-| `stylix` | `github:danth/stylix/release-26.05` | theming on the stable branch, follows `nixpkgs` |
+| `home-manager` | `github:nix-community/home-manager/release-26.11` | user configuration, follows `nixpkgs` |
+| `stylix` | `github:danth/stylix/release-26.11` | theming on the stable branch, follows `nixpkgs` |
 | `flake-parts` | `github:hercules-ci/flake-parts` | flake output structure |
 | `treefmt-nix` | `github:numtide/treefmt-nix` | formatter and linters (`nix fmt`) |
 | `nix-craftapps` | `github:olafkfreund/nix-craftapps` | Photocraft (desktop), follows `nixpkgs` |

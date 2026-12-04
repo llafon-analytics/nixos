@@ -13,7 +13,7 @@ notifications, launcher, lockscreen and wallpaper.
 | `modules/home/caelestia.nix` | shared module, imported by `modules/home/common.nix` |
 
 The `follows` points at `nixpkgs-unstable` rather than `nixpkgs`: Caelestia builds on
-`quickshell` (git), which tracks nixos-unstable. Pinning it to stable 26.05 is the
+`quickshell` (git), which tracks nixos-unstable. Pinning it to stable 26.11 is the
 likeliest way to break the build.
 
 The shell is started by its own systemd user service

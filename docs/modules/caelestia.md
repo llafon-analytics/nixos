@@ -13,7 +13,7 @@ les notifications, le launcher, le verrouillage et le fond d'écran.
 | `modules/home/caelestia.nix` | module partagé, importé par `modules/home/common.nix` |
 
 Le `follows` pointe sur `nixpkgs-unstable` et non sur `nixpkgs` : Caelestia se
-construit sur `quickshell` (git), qui suit nixos-unstable. Le forcer sur la 26.05
+construit sur `quickshell` (git), qui suit nixos-unstable. Le forcer sur la 26.11
 stable est le principal risque de casse au build.
 
 Le shell est lancé par son service systemd utilisateur (`programs.caelestia.systemd`),
