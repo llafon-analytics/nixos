@@ -159,8 +159,9 @@ reason = "La puce RTL8852CU (USB) n'est pas prise en charge par le rtw89 du noya
 removal_condition = "Le noyau de nixpkgs fournit un module rtw89_8852cu (vérifier aussi que la clé fonctionne sans le firmware morrownr)."
 removal_test = "find \"$(nix build --no-link --print-out-paths .#nixosConfigurations.laptop.config.boot.kernelPackages.kernel.modules)\" -name 'rtw89_8852cu*' | grep -q ."
 added = 2025-12-25
-review_after = 2026-11-28
-history = ["2026-10-17 : entrée créée lors de l'audit."]
+review_after = 2027-06-04
+last_challenged = 2026-12-04
+history = ["2026-10-17 : entrée créée lors de l'audit.", "2026-12-04 : challengé au passage à nixos-26.11 ; removal_test échoue (noyau 6.18.66 : rtw89_8851bu/8852bu mais pas 8852cu). Clé toujours utilisée : gardé, revue repoussée de six mois."]
 
 [[fix]]
 id = "obs-backgroundremoval-cpu"
