@@ -3,8 +3,8 @@
   stdenv,
   fetchFromGitHub,
   kernel,
+  kernelModuleMakeFlags,
   bc,
-  nukeReferences,
 }:
 
 stdenv.mkDerivation {
@@ -18,32 +18,34 @@ stdenv.mkDerivation {
     hash = "sha256-2LMbwZP+esxooSowEdV+cpOjU+Zn6KWQhEVfftMW15s=";
   };
 
-  nativeBuildInputs = [
-    bc
-    nukeReferences
-  ]
-  ++ kernel.moduleBuildDependencies;
+  nativeBuildInputs = [ bc ] ++ kernel.moduleBuildDependencies;
 
   hardeningDisable = [
     "pic"
     "format"
   ];
 
-  # Out-of-tree Kbuild against the selected kernel.
+  # Out-of-tree Kbuild against the selected kernel. kernelModuleMakeFlags are kept out of
+  # this step: their unwrapped CC breaks morrownr's Makefile ("input file 'core.o' is the
+  # same as output file").
   buildPhase = ''
     runHook preBuild
     make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M="$PWD" modules
     runHook postBuild
   '';
 
+  # Install through kbuild rather than copying the .ko files: with kernelModuleMakeFlags
+  # (kmodigest as cmd_sign), modules_install signs and compresses each module and writes
+  # the <module>.ko.cer certificate that aggregateModules requires for external modules
+  # since 26.11.
   installPhase = ''
     runHook preInstall
 
-    moddir=$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/wireless/realtek/rtw89
-    mkdir -p "$moddir"
-    # Core, bus (PCI/USB) and chip modules all land next to each other.
-    find . -maxdepth 2 -type f -name '*.ko' -exec cp -v {} "$moddir/" \;
-    nuke-refs "$moddir"/*.ko
+    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M="$PWD" \
+      ${lib.escapeShellArgs kernelModuleMakeFlags} modules_install \
+      INSTALL_MOD_PATH=$out \
+      INSTALL_MOD_DIR=kernel/drivers/net/wireless/realtek/rtw89 \
+      DEPMOD=true
 
     # Upstream asks for rtw89.conf in /etc/modprobe.d to blacklist the in-kernel driver.
     install -Dm444 rtw89.conf $out/etc/modprobe.d/rtw89.conf
