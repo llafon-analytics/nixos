@@ -67,10 +67,11 @@ notification.
 ## Documentation et ChatGPT (Pyprland)
 
 `SUPER + ALT + é` affiche ou masque la documentation du dépôt, `SUPER + C` ChatGPT.
-Les deux sont des fenêtres Chromium en mode application (`--app`), flottantes et
-indépendantes du workspace, gérées par Pyprland (classes `chrome-127.0.0.1__-Default` et
-`chrome-chatgpt.com__-Default`, appariement par classe car Chromium partage un
-processus par profil et impose lui-même l'`app_id` à partir de l'URL).
+Les deux sont des fenêtres flottantes, indépendantes du workspace, gérées par
+Pyprland et appariées par classe plutôt que par PID : la documentation est une
+fenêtre Chromium en mode application (`--app`, classe `chrome-127.0.0.1__-Default`,
+Chromium partage un processus par profil et impose l'`app_id` à partir de l'URL),
+ChatGPT une application Electron à instance unique (classe `chatgpt`).
 
 - **Documentation** : le script `docs-scratchpad` (`modules/home/pyprland.nix`) lance
   `mkdocs serve` sur `127.0.0.1:8765` (environnement `pkgs/mkdocs-env`, partagé avec le
@@ -79,11 +80,11 @@ processus par profil et impose lui-même l'`app_id` à partir de l'URL).
   modifications de `docs/` sont rechargées automatiquement. Échec de démarrage :
   notification + `~/.local/state/pypr-docs/mkdocs.log`. Le dépôt doit se trouver
   dans `~/Documents/nix-configuration`.
-- **ChatGPT** : nixpkgs n'a pas d'application Linux (l'attribut `chatgpt` est
-  l'app macOS et ne s'évalue pas sous Linux) ; l'application web tourne donc
-  dans un profil Chromium dédié (`~/.local/state/pypr-chatgpt`), qui conserve la
-  session. Se connecter une fois ; masquer la fenêtre ne l'arrête pas, la
-  fermer puis rappeler `SUPER + C` la relance.
+- **ChatGPT** : application de bureau officielle d'OpenAI (ChatGPT et Codex), paquet
+  `chatgpt` de nixpkgs depuis la 26.11, aussi présente dans le lanceur. Elle garde sa
+  session dans `~/.config/Codex` ; se connecter une fois. Masquer la fenêtre ne
+  l'arrête pas, la fermer puis rappeler `SUPER + C` la relance. L'ancien profil
+  Chromium `~/.local/state/pypr-chatgpt` n'est plus utilisé et peut être supprimé.
 
 ## Scripts liés aux raccourcis
 
