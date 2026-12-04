@@ -183,6 +183,12 @@ in
     settings = {
       paths.wallpaperDir = "${config.home.homeDirectory}/Pictures/Wallpapers";
       launcher.actionPrefix = "/";
+      # Without a location, the city comes from IP geolocation (ip-api.com), which
+      # resolves to the ISP's exit point (Argenteuil) instead of Bouc-Bel-Air.
+      # Coordinates skip the geocoding lookup. Open-Meteo's default model already uses
+      # Météo-France (AROME/ARPEGE) in France; forcing `meteofrance_seamless` would blank
+      # days 5-7 and the precipitation probabilities.
+      services.weatherLocation = "43.45217,5.413";
       services.weatherUnits = "celsius";
       services.sensorUnits = "celsius";
 

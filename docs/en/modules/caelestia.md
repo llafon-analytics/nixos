@@ -92,6 +92,17 @@ caelestia shell wallpaper get
 
 The choice is then persisted in Caelestia's state and changeable from the launcher.
 
+## Weather
+
+Data comes from [Open-Meteo](https://open-meteo.com). Left unset, Caelestia derives the
+city from the IP address (ip-api.com), which lands on the ISP's exit point (Argenteuil).
+`services.weatherLocation` therefore pins the coordinates of Bouc-Bel-Air
+(`43.45217,5.413`), on both machines.
+
+Open-Meteo's default model already uses Météo-France (AROME/ARPEGE) for France, then other
+models beyond their horizon. Forcing `meteofrance_seamless` would leave days 5 to 7 and the
+precipitation probabilities empty.
+
 ## Settings
 
 `programs.caelestia.settings` is deliberately minimal. Upstream keys (`bar.*`,
