@@ -218,7 +218,7 @@ history = ["2026-11-06 : créé après la casse de Discord (bundle web.726560295
 [[fix]]
 id = "deno-stable-rusty-v8"
 title = "deno pris sur nixpkgs-unstable (rusty-v8 cassé sur 26.05)"
-status = "active"
+status = "resolved"
 hosts = ["desktop", "laptop"]
 files = ["modules/nixos/packages/common.nix"]
 reason = "Sur nixos-26.05 (lock du 2026-11-29), rusty-v8 150.4.0 échoue au build (gn : « Assignment had no effect » dans gcc_toolchain.gni) ; deno 2.9.8 n'est donc pas en cache et la compilation locale échoue aussi. yt-dlp (et le wrapper mpv qui l'embarque) en dépendent. Cassé par NixOS/nixpkgs#580339."
@@ -227,4 +227,5 @@ removal_test = "p=$(nix eval --raw --inputs-from . nixpkgs#deno.outPath) && curl
 upstream = "https://github.com/NixOS/nixpkgs/issues/594759"
 added = 2026-11-29
 review_after = 2026-12-06
-history = ["2026-11-29 : créé après l'échec du rebuild desktop (rusty-v8, exit 101). Fix en amont dans #594454, en attente de passage par Hydra sur 26.05."]
+resolved = 2026-12-04
+history = ["2026-11-29 : créé après l'échec du rebuild desktop (rusty-v8, exit 101). Fix en amont dans #594454, en attente de passage par Hydra sur 26.05.", "2026-12-04 : résolu lors du passage à nixos-26.11 : removal_test au vert (deno stable en cache) ; overlay supprimé."]
