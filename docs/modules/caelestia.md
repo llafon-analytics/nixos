@@ -36,9 +36,11 @@ caelestia scheme set -n catppuccin -f latte -m light
 
 Le schéma `catppuccin/latte` livré par caelestia-cli est un remix Material You (son
 « pink » est bleu). Le paquet est donc patché (fix temporaire `caelestia-latte-palette`) :
-les couleurs nommées reprennent la vraie palette Latte, et l'accent (`primary`, utilisé
-par le workspace actif et le titre de la fenêtre active) est le vrai Pink `ea76cb`, avec
-`base` (`eff1f5`) pour les icônes posées dessus. Les rôles « container » restent les roses
+les couleurs nommées reprennent la vraie palette Latte, et les trois rôles d'accent sont le
+vrai Pink `ea76cb` (`primary` : workspace actif et titre de la fenêtre active ; `secondary` :
+icônes d'état et du tray ; `tertiary` : icône du système et horloge), avec `base`
+(`eff1f5`) pour ce qui est posé dessus. Le texte des workspaces reste neutre et le bouton
+d'extinction rouge (`error`). Les rôles « container » restent les roses
 pâles générés par Caelestia à partir de `ea76cb`.
 
 !!! warning "Cohabitation avec Stylix"

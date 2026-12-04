@@ -78,9 +78,11 @@ let
   # running caelestia-cli's own generator (caelestia.utils.material.generator.gen_scheme,
   # the same code path used for dynamic wallpaper-based schemes) with source colour
   # ea76cb, mode=light, flavour=latte, variant=tonalspot (Caelestia's default).
-  # Tonal spot darkens the seed to a muted 814f71, so primary/surfaceTint are then set
-  # back to the real Catppuccin pink (active workspace, bar accents), with Latte's base
-  # as the colour drawn on top, as Catppuccin's style guide does for text on accents.
+  # Tonal spot darkens the seed to a muted 814f71 and derives a mauve secondary and a
+  # purple tertiary, so the three accent roles are then set back to the real Catppuccin
+  # pink (primary: active workspace and window title; secondary: status and tray icons;
+  # tertiary: OS icon and clock), with Latte's base as the colour drawn on top, as
+  # Catppuccin's style guide does for text on accents.
   catppuccinLattePinkAccent = {
     primary_paletteKeyColor = "9b678a";
     secondary_paletteKeyColor = "8a7080";
@@ -91,12 +93,12 @@ let
     primaryContainer = "febfe7";
     onPrimaryContainer = "663858";
     inversePrimary = "febfe7";
-    secondary = "705867";
-    onSecondary = "fff7f9";
+    secondary = "ea76cb";
+    onSecondary = "eff1f5";
     secondaryContainer = "fadaec";
     onSecondaryContainer = "624b59";
-    tertiary = "6b5780";
-    onTertiary = "fff6ff";
+    tertiary = "ea76cb";
+    onTertiary = "eff1f5";
     tertiaryContainer = "e1c8f8";
     onTertiaryContainer = "533f66";
     primaryFixed = "febfe7";

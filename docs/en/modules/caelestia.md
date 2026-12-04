@@ -36,9 +36,10 @@ caelestia scheme set -n catppuccin -f latte -m light
 
 The `catppuccin/latte` scheme shipped by caelestia-cli is a Material You remix (its
 "pink" is blue). The package is therefore patched (temporary fix
-`caelestia-latte-palette`): named colours use the real Latte palette, and the accent
-(`primary`, used by the active workspace and the active window title) is the real Pink
-`ea76cb`, with `base` (`eff1f5`) for the icons drawn on it. The "container" roles stay the
+`caelestia-latte-palette`): named colours use the real Latte palette, and the three accent
+roles are the real Pink `ea76cb` (`primary`: active workspace and active window title;
+`secondary`: status and tray icons; `tertiary`: OS icon and clock), with `base` (`eff1f5`)
+for what is drawn on them. Workspace text stays neutral and the power button red (`error`). The "container" roles stay the
 pale pinks Caelestia generates from `ea76cb`.
 
 !!! warning "Coexisting with Stylix"
