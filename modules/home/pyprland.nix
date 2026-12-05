@@ -121,8 +121,8 @@ in
       match_by = "class";
       process_tracking = false;
       animation = "fromTop";
-      size = "50% 85%";
-      max_size = "1100px 100%";
+      size = "75% 85%";
+      max_size = "1600px 100%";
     };
   };
 
