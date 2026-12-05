@@ -80,10 +80,11 @@ let
 
     internet = with pkgs; [
       ungoogled-chromium
-      # TEMP-FIX(thunderbird-onnx-cpu): keep Thunderbird's ONNX dependency CPU-only even when CUDA is enabled globally.
-      (wrapThunderbird (thunderbird-unwrapped.override {
-        onnxruntime = onnxruntime.override { cudaSupport = false; };
-      }) { })
+      # TEMP-FIX(thunderbird-onnx-cpu): the global cudaSupport (desktop) changes the hash of
+      # Thunderbird's dependencies, so even with a CPU-only onnxruntime it was rebuilt from
+      # source (hours). Take it from the plain nixpkgs instance instead: same package as
+      # Hydra's, so it is substituted from cache.nixos.org.
+      inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.thunderbird
       discordNvenc
       discordCanaryNvenc
       proton-vpn

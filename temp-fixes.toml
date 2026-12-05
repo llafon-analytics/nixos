@@ -117,11 +117,11 @@ title = "onnxruntime de Thunderbird sans CUDA"
 status = "active"
 hosts = ["desktop"]
 files = ["modules/nixos/packages/common.nix"]
-reason = "cudaSupport global (desktop) ferait compiler onnxruntime avec CUDA pour Thunderbird, long et inutile."
+reason = "cudaSupport global (desktop) change le hash des dépendances de Thunderbird : il était recompilé depuis les sources (plusieurs heures), même avec onnxruntime forcé sans CUDA. Il est maintenant pris dans l'instance nixpkgs sans configuration (inputs.nixpkgs.legacyPackages), identique à celle de Hydra, donc en cache."
 removal_condition = "cudaSupport n'est plus activé globalement, ou Thunderbird n'utilise plus onnxruntime."
 added = 2026-07-11
 review_after = 2027-04-15
-history = ["2026-10-17 : entrée créée lors de l'audit."]
+history = ["2026-10-17 : entrée créée lors de l'audit.", "2026-12-05 : onnxruntime CPU ne suffisait plus à éviter la recompilation sous 26.11 ; Thunderbird pris dans nixpkgs sans configuration (en cache)."]
 
 [[fix]]
 id = "crosspipe-unstable"
