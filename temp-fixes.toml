@@ -72,7 +72,7 @@ reason = "Le partage d'écran de Discord sous Linux n'utilise pas NVENC ; le pat
 removal_condition = "Discord active nativement l'encodage matériel NVIDIA sous Linux (ou le patch ne s'applique plus : replace_once échoue au build)."
 added = 2026-05-25
 review_after = 2026-12-15
-history = ["2026-10-17 : entrée créée lors de l'audit."]
+history = ["2026-10-17 : entrée créée lors de l'audit.", "2026-12-05 : patch silencieusement inactif depuis Discord 1.0.168 (wrapper buildFHSEnv, modules liés depuis discord-unwrapped) : stream en VP8 logiciel, sans linux-nvenc. Patch déplacé sur unwrappedDiscord, ancre linux-vulkan adaptée aux deux variantes de createVoiceConnectionWithOptions. Toujours nécessaire : sans patch, Discord n'active pas linux-nvenc."]
 
 [[fix]]
 id = "discord-no-vaapi-decode"
@@ -101,14 +101,15 @@ history = ["2026-10-17 : entrée créée lors de l'audit.", "2026-10-23 : retir�
 [[fix]]
 id = "droidcam-transform-buffer"
 title = "Patch de fuite mémoire tjTransform dans droidcam"
-status = "active"
+status = "resolved"
 hosts = ["desktop", "laptop"]
 files = ["overlays/droidcam-transform-buffer.nix"]
 reason = "process_frame() perd le buffer alloué par tjTransform à chaque image quand une rotation est active."
 removal_condition = "Le correctif est intégré dans droidcam upstream / nixpkgs (le patch ne s'applique plus)."
 added = 2026-10-15
 review_after = 2027-01-15
-history = ["2026-10-17 : entrée créée lors de l'audit."]
+resolved = 2026-12-04
+history = ["2026-10-17 : entrée créée lors de l'audit.", "2026-12-04 : résolu au passage à nixos-26.11 : le patch ne s'applique plus, droidcam 2.1.7 préalloue le buffer de tjTransform (TJFLAG_NOREALLOC) et le libère au nettoyage. Overlay et patch supprimés."]
 
 [[fix]]
 id = "thunderbird-onnx-cpu"
@@ -116,11 +117,11 @@ title = "onnxruntime de Thunderbird sans CUDA"
 status = "active"
 hosts = ["desktop"]
 files = ["modules/nixos/packages/common.nix"]
-reason = "cudaSupport global (desktop) ferait compiler onnxruntime avec CUDA pour Thunderbird, long et inutile."
+reason = "cudaSupport global (desktop) change le hash des dépendances de Thunderbird : il était recompilé depuis les sources (plusieurs heures), même avec onnxruntime forcé sans CUDA. Il est maintenant pris dans l'instance nixpkgs sans configuration (inputs.nixpkgs.legacyPackages), identique à celle de Hydra, donc en cache."
 removal_condition = "cudaSupport n'est plus activé globalement, ou Thunderbird n'utilise plus onnxruntime."
 added = 2026-07-11
 review_after = 2027-04-15
-history = ["2026-10-17 : entrée créée lors de l'audit."]
+history = ["2026-10-17 : entrée créée lors de l'audit.", "2026-12-05 : onnxruntime CPU ne suffisait plus à éviter la recompilation sous 26.11 ; Thunderbird pris dans nixpkgs sans configuration (en cache)."]
 
 [[fix]]
 id = "crosspipe-unstable"
@@ -158,8 +159,9 @@ reason = "La puce RTL8852CU (USB) n'est pas prise en charge par le rtw89 du noya
 removal_condition = "Le noyau de nixpkgs fournit un module rtw89_8852cu (vérifier aussi que la clé fonctionne sans le firmware morrownr)."
 removal_test = "find \"$(nix build --no-link --print-out-paths .#nixosConfigurations.laptop.config.boot.kernelPackages.kernel.modules)\" -name 'rtw89_8852cu*' | grep -q ."
 added = 2025-12-25
-review_after = 2026-11-28
-history = ["2026-10-17 : entrée créée lors de l'audit."]
+review_after = 2027-06-04
+last_challenged = 2026-12-04
+history = ["2026-10-17 : entrée créée lors de l'audit.", "2026-12-04 : challengé au passage à nixos-26.11 ; removal_test échoue (noyau 6.18.66 : rtw89_8851bu/8852bu mais pas 8852cu). Clé toujours utilisée : gardé, revue repoussée de six mois."]
 
 [[fix]]
 id = "obs-backgroundremoval-cpu"
@@ -181,10 +183,10 @@ hosts = ["desktop", "laptop"]
 files = ["modules/nixos/desktop/keyring.nix"]
 reason = "Le module plasma6 active kwallet-pam sur `login` sans mkDefault ; gnome-keyring doit rester l'unique fournisseur Secret Service (org.freedesktop.secrets)."
 removal_condition = "Plasma 6 n'active plus kwallet-pam d'office, ou on abandonne gnome-keyring pour KWallet."
-removal_test = "[ \"$(nix eval .#nixosConfigurations.desktop.config.security.pam.services.login.kwallet.enable 2>/dev/null)\" = false ]"
+removal_test = "p=\"$(nix eval --raw --impure --expr '(builtins.getFlake (toString ./.)).inputs.nixpkgs.outPath')/nixos/modules/services/desktop-managers/plasma6.nix\" && [ -f \"$p\" ] && ! grep -A1 'login.kwallet = {' \"$p\" | grep -q 'enable = true;'"
 added = 2026-10-30
 review_after = 2027-01-15
-history = ["2026-10-30 : entrée créée avec l'ajout du coffre gnome-keyring."]
+history = ["2026-10-30 : entrée créée avec l'ajout du coffre gnome-keyring.", "2026-11-29 : removal_test corrigé : il évaluait notre config, où le mkForce rend toujours false (faux positif). Il lit désormais le module plasma6 de nixpkgs, qui force toujours login.kwallet.enable = true."]
 
 [[fix]]
 id = "discord-openh264-stale-path"
@@ -195,13 +197,14 @@ files = ["pkgs/discord-nvenc/package.nix"]
 reason = "L'hôte Discord 1.0.161 force libopenh264-2.5.1-linux64.7.so alors que l'UI distante ne télécharge/garde que la 2.7.0 : « avcodec_open2 error: -1313558101 », les streams H.264 reçus ne s'affichent pas (AV1 OK). Contournement hors dépôt : la 2.5.1 officielle (ciscobinary.openh264.org) copiée dans ~/.config/discord/discord_asset_cache/openh264, dossier en chmod 555 pour empêcher le nettoyage de Discord."
 removal_condition = "Une version de Discord dont l'hôte référence la bibliothèque OpenH264 réellement téléchargée (tester un stream H.264 reçu après avoir rendu le dossier écriture et supprimé la 2.5.1)."
 added = 2026-10-30
-review_after = 2026-11-13
-history = ["2026-10-30 : entrée créée. Cause : nom de la lib codé en dur dans core.asar de l'hôte 1.0.161 (nixpkgs-unstable HEAD = 1.0.166, non vérifié). À retester après la prochaine mise à jour du lock."]
+review_after = 2027-01-10
+last_challenged = 2026-11-29
+history = ["2026-10-30 : entrée créée. Cause : nom de la lib codé en dur dans core.asar de l'hôte 1.0.161 (nixpkgs-unstable HEAD = 1.0.166, non vérifié). À retester après la prochaine mise à jour du lock.", "2026-11-29 : challengé, gardé à la demande de l'utilisateur ; revue repoussée de 6 semaines."]
 
 [[fix]]
 id = "vencord-rspack"
 title = "Vencord forcé en 1.15.16 (client web Discord passé à rspack)"
-status = "active"
+status = "resolved"
 hosts = ["desktop", "laptop"]
 files = ["modules/nixos/packages/common.nix"]
 reason = "Le 2026-11-06, le client web de Discord (téléchargé à chaque lancement) est passé à rspack ; Vencord 1.15.11 (nixpkgs-unstable verrouillé, 1.15.13 sur master) casse l'UI au démarrage : « Uncaught TypeError: i.A is not a constructor ». Corrigé en amont dans Vencord v1.15.16. Le patch fix-deps de nixpkgs est retiré car l'amont fixe déjà @types/react 19."
@@ -209,5 +212,22 @@ removal_condition = "nixpkgs-unstable verrouillé fournit vencord >= 1.15.16 (su
 removal_test = "v=$(nix eval --raw --inputs-from . nixpkgs-unstable#vencord.version) && [ \"$(printf '%s\\n' 1.15.16 \"$v\" | sort -V | head -n1)\" = 1.15.16 ]"
 upstream = "https://github.com/Vendicated/Vencord/releases/tag/v1.15.16"
 added = 2026-11-06
-review_after = 2026-11-10
-history = ["2026-11-06 : créé après la casse de Discord (bundle web.72656029554c0370.js). Revue rapprochée demandée par l'utilisateur : à retirer dès que nixpkgs suit."]
+review_after = 2026-12-06
+resolved = 2026-11-29
+last_challenged = 2026-11-29
+history = ["2026-11-06 : créé après la casse de Discord (bundle web.72656029554c0370.js). Revue rapprochée demandée par l'utilisateur : à retirer dès que nixpkgs suit.", "2026-11-29 : challengé ; removal_test échoue (nixpkgs-unstable verrouillé = 1.15.11). Gardé, à revérifier juste après la mise à jour du lock prévue par l'utilisateur.", "2026-11-29 : résolu après mise à jour du lock : nixpkgs-unstable fournit vencord 1.15.17 ; override et `inherit vencord;` supprimés."]
+
+[[fix]]
+id = "deno-stable-rusty-v8"
+title = "deno pris sur nixpkgs-unstable (rusty-v8 cassé sur 26.05)"
+status = "resolved"
+hosts = ["desktop", "laptop"]
+files = ["modules/nixos/packages/common.nix"]
+reason = "Sur nixos-26.05 (lock du 2026-11-29), rusty-v8 150.4.0 échoue au build (gn : « Assignment had no effect » dans gcc_toolchain.gni) ; deno 2.9.8 n'est donc pas en cache et la compilation locale échoue aussi. yt-dlp (et le wrapper mpv qui l'embarque) en dépendent. Cassé par NixOS/nixpkgs#580339."
+removal_condition = "La correction (revert NixOS/nixpkgs#594454) a atteint nixos-26.05 et le lock est mis à jour : deno stable de nouveau en cache."
+removal_test = "p=$(nix eval --raw --inputs-from . nixpkgs#deno.outPath) && curl -sf -o /dev/null \"https://cache.nixos.org/$(basename \"$p\" | cut -c1-32).narinfo\""
+upstream = "https://github.com/NixOS/nixpkgs/issues/594759"
+added = 2026-11-29
+review_after = 2026-12-06
+resolved = 2026-12-04
+history = ["2026-11-29 : créé après l'échec du rebuild desktop (rusty-v8, exit 101). Fix en amont dans #594454, en attente de passage par Hydra sur 26.05.", "2026-12-04 : résolu lors du passage à nixos-26.11 : removal_test au vert (deno stable en cache) ; overlay supprimé."]

@@ -65,10 +65,10 @@ notification.
 ## Docs and ChatGPT (Pyprland)
 
 `SUPER + ALT + é` shows or hides the repository documentation, `SUPER + C` ChatGPT.
-Both are floating, workspace-independent Chromium app windows (`--app`) managed
-by Pyprland (classes `chrome-127.0.0.1__-Default` and `chrome-chatgpt.com__-Default`,
-matched by class because Chromium shares one process per profile and derives
-the app_id from the URL itself).
+Both are floating, workspace-independent windows managed by Pyprland and matched
+by class rather than PID: the docs are a Chromium app window (`--app`, class
+`chrome-127.0.0.1__-Default`; Chromium shares one process per profile and derives
+the app_id from the URL), ChatGPT is a single-instance Electron app (class `chatgpt`).
 
 - **Docs**: the `docs-scratchpad` script (`modules/home/pyprland.nix`) runs `mkdocs serve`
   on `127.0.0.1:8765` (`pkgs/mkdocs-env` environment, shared with the
@@ -77,11 +77,11 @@ the app_id from the URL itself).
   `docs/` live-reload. Startup failure: notification plus
   `~/.local/state/pypr-docs/mkdocs.log`. The repository must live at
   `~/Documents/nix-configuration`.
-- **ChatGPT**: nixpkgs has no Linux app (the `chatgpt` attribute is the macOS
-  app and does not evaluate on Linux), so the web app runs in a dedicated
-  Chromium profile (`~/.local/state/pypr-chatgpt`) that keeps the session. Log
-  in once; hiding the window keeps it running, closing it and pressing `SUPER + C`
-  again relaunches it.
+- **ChatGPT**: OpenAI's official desktop app (ChatGPT and Codex), the nixpkgs
+  `chatgpt` package since 26.11, also listed in the launcher. It keeps its session in
+  `~/.config/Codex`; log in once. Hiding the window keeps it running, closing it and
+  pressing `SUPER + C` again relaunches it. The former Chromium profile
+  `~/.local/state/pypr-chatgpt` is no longer used and can be deleted.
 
 ## Bound helper scripts
 

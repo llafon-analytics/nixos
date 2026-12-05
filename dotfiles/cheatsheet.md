@@ -38,7 +38,7 @@ d'Hyprland (ou après une session GameMode).
 | `SUPER + SHIFT + Entrée` | terminal (session conservée) |
 | `SUPER + ALT + &` | cet aide-mémoire |
 | `SUPER + ALT + é` | documentation du dépôt (`mkdocs serve`, rechargement auto) |
-| `SUPER + C` | ChatGPT (profil Chromium dédié, session conservée) |
+| `SUPER + C` | ChatGPT (application native) |
 
 Chaque raccourci affiche ou masque la fenêtre, sur le workspace actif. La
 documentation lance son serveur au premier appel (`127.0.0.1:8765`) et l'arrête

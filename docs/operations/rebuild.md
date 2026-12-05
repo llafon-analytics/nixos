@@ -10,7 +10,10 @@ d'après le hostname. Il affiche l'arbre de build et le diff des paquets avant a
 | `nh os switch` | applique immédiatement et met à jour le bootloader |
 | `nh os test` | applique jusqu'au prochain redémarrage |
 | `nh os boot` | applique au prochain démarrage |
-| `dupdate` / `lupdate` | `nh os switch --hostname desktop` (resp. `laptop`) `--show-trace` |
+| `dupdate` / `lupdate` | `nh os switch --hostname desktop` (resp. `laptop`) `--show-trace --keep-going` |
+
+`--keep-going` : un échec de build n'arrête pas les autres compilations. Le switch n'a pas lieu,
+mais tout ce qui a été construit reste dans le store et ne sera pas recompilé après correction.
 
 !!! note "Premier rebuild après le passage aux hostnames `desktop` / `laptop`"
     Tant que la machine s'appelle encore `nixos`, utiliser `dupdate` / `lupdate` (ou

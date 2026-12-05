@@ -78,22 +78,27 @@ let
   # running caelestia-cli's own generator (caelestia.utils.material.generator.gen_scheme,
   # the same code path used for dynamic wallpaper-based schemes) with source colour
   # ea76cb, mode=light, flavour=latte, variant=tonalspot (Caelestia's default).
+  # Tonal spot darkens the seed to a muted 814f71 and derives a mauve secondary and a
+  # purple tertiary, so the three accent roles are then set back to the real Catppuccin
+  # pink (primary: active workspace and window title; secondary: status and tray icons;
+  # tertiary: OS icon and clock), with Latte's base as the colour drawn on top, as
+  # Catppuccin's style guide does for text on accents.
   catppuccinLattePinkAccent = {
     primary_paletteKeyColor = "9b678a";
     secondary_paletteKeyColor = "8a7080";
     tertiary_paletteKeyColor = "846e99";
-    surfaceTint = "814f71";
-    primary = "814f71";
-    onPrimary = "fff7f9";
+    surfaceTint = "ea76cb";
+    primary = "ea76cb";
+    onPrimary = "eff1f5";
     primaryContainer = "febfe7";
     onPrimaryContainer = "663858";
     inversePrimary = "febfe7";
-    secondary = "705867";
-    onSecondary = "fff7f9";
+    secondary = "ea76cb";
+    onSecondary = "eff1f5";
     secondaryContainer = "fadaec";
     onSecondaryContainer = "624b59";
-    tertiary = "6b5780";
-    onTertiary = "fff6ff";
+    tertiary = "ea76cb";
+    onTertiary = "eff1f5";
     tertiaryContainer = "e1c8f8";
     onTertiaryContainer = "533f66";
     primaryFixed = "febfe7";
@@ -178,6 +183,12 @@ in
     settings = {
       paths.wallpaperDir = "${config.home.homeDirectory}/Pictures/Wallpapers";
       launcher.actionPrefix = "/";
+      # Without a location, the city comes from IP geolocation (ip-api.com), which
+      # resolves to the ISP's exit point (Argenteuil) instead of Bouc-Bel-Air.
+      # Coordinates skip the geocoding lookup. Open-Meteo's default model already uses
+      # Météo-France (AROME/ARPEGE) in France; forcing `meteofrance_seamless` would blank
+      # days 5-7 and the precipitation probabilities.
+      services.weatherLocation = "43.45217,5.413";
       services.weatherUnits = "celsius";
       services.sensorUnits = "celsius";
 

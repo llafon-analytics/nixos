@@ -20,8 +20,8 @@
     enableCompletion = true;
     shellAliases = {
       doom = "~/.config/emacs/bin/doom";
-      dupdate = "nh os switch --hostname desktop --show-trace";
-      lupdate = "nh os switch --hostname laptop --show-trace";
+      dupdate = "nh os switch --hostname desktop --show-trace --keep-going";
+      lupdate = "nh os switch --hostname laptop --show-trace --keep-going";
       nd = "nix develop -c zsh";
       v4l2loopback-ctl0 = "v4l2loopback-ctl set-caps /dev/video0 \"YU12:1280x720\" && sudo v4l2loopback-ctl set-fps /dev/video0 60";
       v4l2loopback-ctl1 = "v4l2loopback-ctl set-caps /dev/video1 \"YU12:1280x720\" && sudo v4l2loopback-ctl set-fps /dev/video1 60";

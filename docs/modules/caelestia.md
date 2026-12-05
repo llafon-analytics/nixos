@@ -13,7 +13,7 @@ les notifications, le launcher, le verrouillage et le fond d'écran.
 | `modules/home/caelestia.nix` | module partagé, importé par `modules/home/common.nix` |
 
 Le `follows` pointe sur `nixpkgs-unstable` et non sur `nixpkgs` : Caelestia se
-construit sur `quickshell` (git), qui suit nixos-unstable. Le forcer sur la 26.05
+construit sur `quickshell` (git), qui suit nixos-unstable. Le forcer sur la 26.11
 stable est le principal risque de casse au build.
 
 Le shell est lancé par son service systemd utilisateur (`programs.caelestia.systemd`),
@@ -33,6 +33,15 @@ couleurs sont calculées par le CLI, pas un fichier déclaratif. Il est donc ré
 ```sh
 caelestia scheme set -n catppuccin -f latte -m light
 ```
+
+Le schéma `catppuccin/latte` livré par caelestia-cli est un remix Material You (son
+« pink » est bleu). Le paquet est donc patché (fix temporaire `caelestia-latte-palette`) :
+les couleurs nommées reprennent la vraie palette Latte, et les trois rôles d'accent sont le
+vrai Pink `ea76cb` (`primary` : workspace actif et titre de la fenêtre active ; `secondary` :
+icônes d'état et du tray ; `tertiary` : icône du système et horloge), avec `base`
+(`eff1f5`) pour ce qui est posé dessus. Le texte des workspaces reste neutre et le bouton
+d'extinction rouge (`error`). Les rôles « container » restent les roses
+pâles générés par Caelestia à partir de `ea76cb`.
 
 !!! warning "Cohabitation avec Stylix"
     Laissé à ses valeurs par défaut, le CLI Caelestia réécrit `gtk.css`, les couleurs
@@ -86,6 +95,17 @@ caelestia shell wallpaper get
 ```
 
 Le choix est ensuite persisté dans l'état de Caelestia et modifiable via le launcher.
+
+## Météo
+
+Les données viennent d'[Open-Meteo](https://open-meteo.com). Sans réglage, Caelestia
+déduit la ville de l'adresse IP (ip-api.com), qui tombe sur le point de sortie du FAI
+(Argenteuil). `services.weatherLocation` fixe donc les coordonnées de Bouc-Bel-Air
+(`43.45217,5.413`), sur les deux machines.
+
+Le modèle par défaut d'Open-Meteo utilise déjà Météo-France (AROME/ARPEGE) pour la
+France, puis d'autres modèles au-delà de leur horizon. Forcer `meteofrance_seamless`
+laisserait vides les jours 5 à 7 et les probabilités de pluie.
 
 ## Réglages
 

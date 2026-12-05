@@ -13,7 +13,7 @@ notifications, launcher, lockscreen and wallpaper.
 | `modules/home/caelestia.nix` | shared module, imported by `modules/home/common.nix` |
 
 The `follows` points at `nixpkgs-unstable` rather than `nixpkgs`: Caelestia builds on
-`quickshell` (git), which tracks nixos-unstable. Pinning it to stable 26.05 is the
+`quickshell` (git), which tracks nixos-unstable. Pinning it to stable 26.11 is the
 likeliest way to break the build.
 
 The shell is started by its own systemd user service
@@ -33,6 +33,14 @@ Home Manager activation:
 ```sh
 caelestia scheme set -n catppuccin -f latte -m light
 ```
+
+The `catppuccin/latte` scheme shipped by caelestia-cli is a Material You remix (its
+"pink" is blue). The package is therefore patched (temporary fix
+`caelestia-latte-palette`): named colours use the real Latte palette, and the three accent
+roles are the real Pink `ea76cb` (`primary`: active workspace and active window title;
+`secondary`: status and tray icons; `tertiary`: OS icon and clock), with `base` (`eff1f5`)
+for what is drawn on them. Workspace text stays neutral and the power button red (`error`). The "container" roles stay the
+pale pinks Caelestia generates from `ea76cb`.
 
 !!! warning "Coexisting with Stylix"
     Left at their defaults, the Caelestia CLI rewrites `gtk.css`, the Hyprland colours,
@@ -83,6 +91,17 @@ caelestia shell wallpaper get
 ```
 
 The choice is then persisted in Caelestia's state and changeable from the launcher.
+
+## Weather
+
+Data comes from [Open-Meteo](https://open-meteo.com). Left unset, Caelestia derives the
+city from the IP address (ip-api.com), which lands on the ISP's exit point (Argenteuil).
+`services.weatherLocation` therefore pins the coordinates of Bouc-Bel-Air
+(`43.45217,5.413`), on both machines.
+
+Open-Meteo's default model already uses Météo-France (AROME/ARPEGE) for France, then other
+models beyond their horizon. Forcing `meteofrance_seamless` would leave days 5 to 7 and the
+precipitation probabilities empty.
 
 ## Settings
 

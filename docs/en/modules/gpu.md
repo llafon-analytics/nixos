@@ -16,7 +16,10 @@ Both hosts install Discord and Discord Canary with Vencord through
 patch.
 
 Both Discord packages are also patched at Nix build time, directly against the
-`index.js` shipped by their current packaged versions. The
+`index.js` shipped by their current packaged versions. Since 1.0.168, nixpkgs wraps the client
+in a `buildFHSEnv` that ignores `postInstall`, and Discord links
+`~/.config/discord/<version>/modules` to the unwrapped package's modules: the patch is therefore
+applied to `discord.unwrappedDiscord` and handed back through `override { unwrappedDiscord = …; }`. The
 configuration does not copy the full upstream patcher `index.js`, because that
 file may target a different Discord client version.
 
@@ -28,7 +31,7 @@ The contextual patch applies only the behavior observed in
 - `setDesktopSourceWithOptions` forces `useCaptureDeviceForEncode = true` on
   Linux;
 - `createVoiceConnectionWithOptions` adds `linux-vulkan` to connection
-  experiments on Linux.
+  experiments on Linux, in both of its variants (separate media process or not).
 
 Each replacement is strict: if the expected anchor is missing or appears more
 than once, the build fails. In that case, inspect the new packaged

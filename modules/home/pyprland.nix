@@ -49,15 +49,6 @@ let
       --app=http://127.0.0.1:${docsPort}
   '';
 
-  # nixpkgs has no Linux ChatGPT app (the `chatgpt` attribute is the macOS .dmg), so
-  # the web app runs in its own Chromium profile: cookies and session survive
-  # hiding the window and restarts.
-  chatgptApp = pkgs.writeShellScript "chatgpt-app" ''
-    exec ${chromium} --ozone-platform=wayland \
-      --user-data-dir="''${XDG_STATE_HOME:-$HOME/.local/state}/pypr-chatgpt" \
-      --app=https://chatgpt.com
-  '';
-
   # Versioned with the modules it describes; the store path changes with its content.
   cheatsheet = ../../dotfiles/cheatsheet.md;
 
@@ -86,7 +77,10 @@ in
   # The kitty process lives on between toggles, so the shell session is kept.
   # SUPER+ALT+& toggles the cheatsheet the same way, SUPER+ALT+é the MkDocs documentation
   # and SUPER+C ChatGPT.
-  home.packages = [ pkgs.pyprland ];
+  home.packages = [
+    pkgs.pyprland
+    pkgs.chatgpt
+  ];
 
   xdg.configFile."pypr/config.toml".source = toml.generate "pyprland-config.toml" {
     pyprland.plugins = [ "scratchpads" ];
@@ -119,14 +113,16 @@ in
       size = "70% 85%";
       max_size = "1600px 100%";
     };
+    # Native ChatGPT app (Electron). It is single-instance and outlives its window, so a
+    # PID would go stale: match it by class like the Chromium apps.
     scratchpads.chatgpt = {
-      command = "${chatgptApp}";
-      class = "chrome-chatgpt.com__-Default";
+      command = lib.getExe pkgs.chatgpt;
+      class = "chatgpt";
       match_by = "class";
       process_tracking = false;
       animation = "fromTop";
-      size = "50% 85%";
-      max_size = "1100px 100%";
+      size = "75% 85%";
+      max_size = "1600px 100%";
     };
   };
 

@@ -197,7 +197,7 @@ hl.window_rule({ match = { class = "(clipse)" }, stay_focused = true })
 hl.window_rule({ match = { class = "kitty-dropterm" }, float = true })
 hl.window_rule({ match = { class = "kitty-cheatsheet" }, float = true })
 hl.window_rule({ match = { class = "chrome-127.0.0.1__-Default" }, float = true })
-hl.window_rule({ match = { class = "chrome-chatgpt.com__-Default" }, float = true })
+hl.window_rule({ match = { class = "chatgpt" }, float = true })
 
 hl.bind("SUPER + V", hl.dsp.exec_cmd("kitty --class clipse -e clipse"))
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("kitty"))

@@ -65,26 +65,36 @@ replace_once(
       },""",
 )
 
+# Since host 1.0.168 the factory has two variants (media host process or not);
+# both must receive the linux-vulkan connection experiment.
 replace_once(
-    """VoiceEngine.createVoiceConnectionWithOptions = function (userId, connectionOptions, onConnectCallback) {
-    const instance = new VoiceEngine.VoiceConnection(userId, connectionOptions, onConnectCallback);
-    return bindConnectionInstance(instance);
-};""",
-    """VoiceEngine.createVoiceConnectionWithOptions = function (userId, connectionOptions, onConnectCallback) {
-    let patchedConnectionOptions = connectionOptions;
-    if (process.platform === 'linux' && connectionOptions != null && typeof connectionOptions === 'object') {
-        const experiments = Array.isArray(connectionOptions.experiments) ? [...connectionOptions.experiments] : [];
-        if (!experiments.includes('linux-vulkan')) {
-            experiments.push('linux-vulkan');
-            patchedConnectionOptions = {
-                ...connectionOptions,
-                experiments,
-            };
-        }
+    "if (RUN_MEDIA_HOST) {\n    const createVoiceRaw = VoiceEngine.createVoiceConnectionWithOptions;",
+    """function nvencPatchConnectionOptions(connectionOptions) {
+    if (process.platform !== 'linux' || connectionOptions == null || typeof connectionOptions !== 'object') {
+        return connectionOptions;
     }
-    const instance = new VoiceEngine.VoiceConnection(userId, patchedConnectionOptions, onConnectCallback);
-    return bindConnectionInstance(instance);
-};""",
+    const experiments = Array.isArray(connectionOptions.experiments) ? [...connectionOptions.experiments] : [];
+    if (experiments.includes('linux-vulkan')) {
+        return connectionOptions;
+    }
+    experiments.push('linux-vulkan');
+    return {
+        ...connectionOptions,
+        experiments,
+    };
+}
+if (RUN_MEDIA_HOST) {
+    const createVoiceRaw = VoiceEngine.createVoiceConnectionWithOptions;""",
+)
+
+replace_once(
+    "const instance = createVoiceRaw(userId, connectionOptions, onConnectCallback);",
+    "const instance = createVoiceRaw(userId, nvencPatchConnectionOptions(connectionOptions), onConnectCallback);",
+)
+
+replace_once(
+    "const instance = new VoiceEngine.VoiceConnection(userId, connectionOptions, onConnectCallback);",
+    "const instance = new VoiceEngine.VoiceConnection(userId, nvencPatchConnectionOptions(connectionOptions), onConnectCallback);",
 )
 
 voice_index.write_text(text)

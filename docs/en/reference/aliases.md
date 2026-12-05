@@ -5,8 +5,8 @@
 | Alias | Command |
 |---|---|
 | `doom` | `~/.config/emacs/bin/doom` |
-| `dupdate` | `nh os switch --hostname desktop --show-trace` |
-| `lupdate` | `nh os switch --hostname laptop --show-trace` |
+| `dupdate` | `nh os switch --hostname desktop --show-trace --keep-going` |
+| `lupdate` | `nh os switch --hostname laptop --show-trace --keep-going` |
 | `nd` | runs `nix develop -c zsh` to enter a Nix dev shell while keeping zsh |
 | `v4l2loopback-ctl0` | virtual camera `/dev/video0` as YU12 1280x720 @ 60 fps |
 | `v4l2loopback-ctl1` | same for `/dev/video1` |

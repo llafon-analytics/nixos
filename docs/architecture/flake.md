@@ -23,7 +23,7 @@ paquets du système (`useGlobalPkgs = true`).
 
 ## Politique stable / unstable
 
-- `nixpkgs` (`nixos-26.05`) est la base ; `home-manager` et `stylix` suivent la même release.
+- `nixpkgs` (`nixos-26.11`) est la base ; `home-manager` et `stylix` suivent la même release.
 - `pkgs-unstable` est réservé à des exceptions nommées (paquets gaming rapides, Discord…).
 
 Voir aussi [Inputs](../reference/inputs.md).

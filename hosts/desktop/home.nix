@@ -26,7 +26,7 @@
   stylix.targets.rofi.enable = false;
   programs.rofi = {
     theme = ../../modules/home/hyprland/catppuccin-latte.rasi;
-    font = "JetBrainsMono NF";
+    settings.font = "JetBrainsMono NF";
   };
 
   programs.kitty.font = {

@@ -11,7 +11,11 @@
         nixfmt.enable = true;
         deadnix.enable = true;
         statix.enable = true;
-        shfmt.enable = true;
+        shfmt = {
+          enable = true;
+          # treefmt-nix dropped its 2-space default (null = tabs); keep the scripts' style.
+          indent_size = 2;
+        };
         shellcheck.enable = true;
         actionlint.enable = true;
         stylua = {
