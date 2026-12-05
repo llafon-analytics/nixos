@@ -22,7 +22,10 @@
 let
   patchScript = writeText "discord-nvenc-patch.py" (builtins.readFile ./patch-voice-engine.py);
 
-  patched = discord.overrideAttrs (oldAttrs: {
+  # Since 1.0.168 nixpkgs wraps the real client in buildFHSEnv, which ignores
+  # postInstall, and Discord stages its modules straight from the unwrapped
+  # package. Patch that one and hand it back to the wrapper.
+  unwrapped = discord.unwrappedDiscord.overrideAttrs (oldAttrs: {
     postInstall = (oldAttrs.postInstall or "") + ''
       voice_dir="$out/opt/${installDir}/modules/discord_voice"
       voice_index="$voice_dir/index.js"
@@ -32,6 +35,8 @@ let
       chmod +x "$voice_dir/gpu_encoder_helper" "$voice_dir/discord_voice.node"
     '';
   });
+
+  patched = discord.override { unwrappedDiscord = unwrapped; };
 in
 symlinkJoin {
   name = "${patched.pname or "discord"}-nvenc-${patched.version or "wrapped"}";

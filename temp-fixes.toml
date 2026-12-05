@@ -72,7 +72,7 @@ reason = "Le partage d'écran de Discord sous Linux n'utilise pas NVENC ; le pat
 removal_condition = "Discord active nativement l'encodage matériel NVIDIA sous Linux (ou le patch ne s'applique plus : replace_once échoue au build)."
 added = 2026-05-25
 review_after = 2026-12-15
-history = ["2026-10-17 : entrée créée lors de l'audit."]
+history = ["2026-10-17 : entrée créée lors de l'audit.", "2026-12-05 : patch silencieusement inactif depuis Discord 1.0.168 (wrapper buildFHSEnv, modules liés depuis discord-unwrapped) : stream en VP8 logiciel, sans linux-nvenc. Patch déplacé sur unwrappedDiscord, ancre linux-vulkan adaptée aux deux variantes de createVoiceConnectionWithOptions. Toujours nécessaire : sans patch, Discord n'active pas linux-nvenc."]
 
 [[fix]]
 id = "discord-no-vaapi-decode"
