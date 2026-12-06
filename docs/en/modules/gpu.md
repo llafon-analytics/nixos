@@ -38,6 +38,13 @@ than once, the build fails. In that case, inspect the new packaged
 `discord_voice/index.js` and adjust the minimal patch anchors instead of copying
 a complete upstream file.
 
+Since 1.0.171, the client no longer ships the legacy module updater, and the new one does not start
+on NixOS: left alone, it finds no modules and stops on
+"Cannot find module 'discord_desktop_core'". The same `postInstall` therefore adds
+`disableUpdater` and `localModulesRoot` (the package's `modules` directory) to
+`resources/build_info.json`, like the upstream fix NixOS/nixpkgs#596428 (temporary fix
+`discord-local-modules-root`, to remove once that fix reaches nixpkgs-unstable).
+
 `gpu_encoder_helper` and `discord_voice.node` remain executable. There is no user
 service and nothing automatically mutates `~/.config/discord` or
 `~/.config/discordcanary`.
