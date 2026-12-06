@@ -231,3 +231,17 @@ added = 2026-11-29
 review_after = 2026-12-06
 resolved = 2026-12-04
 history = ["2026-11-29 : créé après l'échec du rebuild desktop (rusty-v8, exit 101). Fix en amont dans #594454, en attente de passage par Hydra sur 26.05.", "2026-12-04 : résolu lors du passage à nixos-26.11 : removal_test au vert (deno stable en cache) ; overlay supprimé."]
+
+[[fix]]
+id = "discord-local-modules-root"
+title = "localModulesRoot ajouté au build_info.json de Discord"
+status = "active"
+hosts = ["desktop", "laptop"]
+files = ["pkgs/discord-nvenc/package.nix"]
+reason = "Le client 1.0.171 (nixpkgs-unstable) a supprimé l'ancien gestionnaire de modules ; le nouveau ne démarre pas sous NixOS, donc l'hôte ne trouve ses modules que via build_info.json (localModulesRoot). Sans lui : « Cannot find module 'discord_desktop_core' » au lancement."
+removal_condition = "NixOS/nixpkgs#596428 (fusionné le 2026-12-02 sur master) a atteint nixpkgs-unstable et le lock est mis à jour."
+removal_test = "grep -q localModulesRoot \"$(nix eval --raw --impure --expr '(builtins.getFlake (toString ./.)).inputs.nixpkgs-unstable.outPath')/pkgs/by-name/di/discord/linux.nix\""
+upstream = "https://github.com/NixOS/nixpkgs/issues/587050"
+added = 2026-12-06
+review_after = 2026-12-20
+history = ["2026-12-06 : créé, Discord 1.0.171 ne démarrait plus. Même patch que nixpkgs#596428, pas encore dans nixpkgs-unstable (canal en retard sur le commit de fusion)."]

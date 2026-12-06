@@ -11,6 +11,7 @@
   lib,
   writeText,
   python3,
+  jq,
   symlinkJoin,
   makeWrapper,
   # A discord / discord-canary derivation.
@@ -22,18 +23,33 @@
 let
   patchScript = writeText "discord-nvenc-patch.py" (builtins.readFile ./patch-voice-engine.py);
 
+  # TEMP-FIX(discord-local-modules-root): host 1.0.171 dropped the legacy module
+  # updater. With the new updater unable to start on NixOS, the host only finds its
+  # modules through build_info.json's localModulesRoot; without it, startup dies on
+  # "Cannot find module 'discord_desktop_core'". Same patch as nixpkgs#596428,
+  # idempotent once that lands in the unwrapped package's own postInstall.
+  buildInfoFix = ''
+    app="$out/opt/${installDir}"
+    ${lib.getExe jq} --arg root "$app/modules" '. + { disableUpdater: true, localModulesRoot: $root }' \
+      "$app/resources/build_info.json" > build_info.json
+    install -m444 build_info.json "$app/resources/build_info.json"
+  '';
+
   # Since 1.0.168 nixpkgs wraps the real client in buildFHSEnv, which ignores
   # postInstall, and Discord stages its modules straight from the unwrapped
   # package. Patch that one and hand it back to the wrapper.
   unwrapped = discord.unwrappedDiscord.overrideAttrs (oldAttrs: {
-    postInstall = (oldAttrs.postInstall or "") + ''
-      voice_dir="$out/opt/${installDir}/modules/discord_voice"
-      voice_index="$voice_dir/index.js"
+    postInstall =
+      (oldAttrs.postInstall or "")
+      + buildInfoFix
+      + ''
+        voice_dir="$out/opt/${installDir}/modules/discord_voice"
+        voice_index="$voice_dir/index.js"
 
-      chmod u+w "$voice_index"
-      ${python3}/bin/python3 ${patchScript} "$voice_index"
-      chmod +x "$voice_dir/gpu_encoder_helper" "$voice_dir/discord_voice.node"
-    '';
+        chmod u+w "$voice_index"
+        ${python3}/bin/python3 ${patchScript} "$voice_index"
+        chmod +x "$voice_dir/gpu_encoder_helper" "$voice_dir/discord_voice.node"
+      '';
   });
 
   patched = discord.override { unwrappedDiscord = unwrapped; };
