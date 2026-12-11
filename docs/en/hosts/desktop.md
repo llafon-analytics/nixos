@@ -20,6 +20,15 @@
 - SDDM + Plasma 6, default session `hyprland`, autologin.
 - Home Manager: `hosts/desktop/home.nix` (OBS with CUDA, lazydocker, `valheim` alias, Catppuccin rofi theme).
 
+## Monitors
+
+Defined in `hosts/desktop/hyprland.lua`: the Acer KG271 (main, right, 144 Hz,
+VRR) holds workspaces 1 to 5, the PKB Maestro222Ws (left, 60 Hz) workspaces 6
+to 10. Monitors are matched by their EDID description
+(`desc:<make> <model> <serial>`) rather than their connector: the NVIDIA driver
+renumbers DisplayPort connectors (`DP-3` became `DP-1`), which left the rules
+matching nothing. Read the description with `hyprctl monitors`.
+
 ## Automatic game mode
 
 GameMode keeps a conservative policy: performance governor and profile only

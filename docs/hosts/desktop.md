@@ -20,6 +20,15 @@
 - SDDM + Plasma 6, session par défaut `hyprland`, autologin.
 - Home Manager : `hosts/desktop/home.nix` (OBS avec CUDA, lazydocker, alias `valheim`, thème rofi Catppuccin).
 
+## Écrans
+
+Définis dans `hosts/desktop/hyprland.lua` : l'Acer KG271 (principal, à droite,
+144 Hz, VRR) porte les workspaces 1 à 5, le PKB Maestro222Ws (à gauche, 60 Hz)
+les workspaces 6 à 10. Les écrans sont désignés par leur description EDID
+(`desc:<marque> <modèle> <série>`) et non par leur connecteur : le pilote NVIDIA
+renumérote les ports DisplayPort (`DP-3` est devenu `DP-1`), ce qui rendait les
+règles inopérantes. La description se lit avec `hyprctl monitors`.
+
 ## Mode jeu automatique
 
 GameMode conserve une politique prudente : gouverneur et profil de performance
