@@ -6,6 +6,7 @@
   imports = [
     ./caelestia.nix
     ./zen-browser.nix
+    ./default-apps.nix
     ./vscode.nix
     ./zsh.nix
     ./cli-tools.nix
