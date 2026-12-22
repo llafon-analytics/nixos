@@ -140,14 +140,15 @@ history = ["2026-10-17 : entrée créée lors de l'audit.", "2026-10-17 : résol
 [[fix]]
 id = "caelestia-latte-palette"
 title = "Palette Catppuccin Latte de caelestia-cli corrigée"
-status = "active"
+status = "resolved"
 hosts = ["desktop", "laptop"]
 files = ["modules/home/caelestia.nix"]
 reason = "Le schéma catppuccin/latte livré par caelestia-cli est un remix Material You (le « pink » y est bleu) ; le fichier light.txt est réécrit avec la vraie palette et un accent rose."
 removal_condition = "caelestia-cli livre la palette Catppuccin officielle (ou le remplacement échoue au build parce que light.txt a changé)."
 added = 2026-08-08
 review_after = 2026-12-15
-history = ["2026-10-17 : entrée créée lors de l'audit."]
+resolved = 2026-12-22
+history = ["2026-10-17 : entrée créée lors de l'audit.", "2026-12-22 : résolu, Caelestia 1.0 réécrit le CLI en C++ et charge les palettes personnalisées via caelestia-lib ; remplacement du patch par un schéma déclaratif Home Manager."]
 
 [[fix]]
 id = "rtw89-out-of-tree"

@@ -26,30 +26,32 @@ Caelestia ships a built-in `catppuccin` scheme with all four flavours. We pin
 `catppuccin` / `latte` / `light` mode (Latte only exists as light) to stay aligned with
 Stylix.
 
-The scheme is runtime state (`~/.local/state/caelestia/scheme.json`) whose colour values
-are computed by the CLI, not a declarative file. It is therefore re-applied on every
-Home Manager activation:
+The scheme is runtime state (`~/.local/state/caelestia/scheme.json`).
+Since Caelestia 1.0, palettes are loaded by the shared `caelestia-lib`.
+Home Manager installs `dotfiles/caelestia/latte-light.txt` at
+`~/.config/caelestia/schemes/catppuccin/latte/light.txt`; this file takes precedence
+over the built-in palette. The temporary fix `caelestia-latte-palette` is retired.
+
+The palette uses Latte colours, including the neutral Material 3 roles,
+and Pink `ea76cb` for `primary`, `secondary` and `tertiary`.
+Accent container roles retain their pastel hues.
+
+The scheme is reapplied after Home Manager links the configuration:
 
 ```sh
 caelestia scheme set -n catppuccin -f latte -m light
 ```
 
-The `catppuccin/latte` scheme shipped by caelestia-cli is a Material You remix (its
-"pink" is blue). The package is therefore patched (temporary fix
-`caelestia-latte-palette`): named colours use the real Latte palette, and the three accent
-roles are the real Pink `ea76cb` (`primary`: active workspace and active window title;
-`secondary`: status and tray icons; `tertiary`: OS icon and clock), with `base` (`eff1f5`)
-for what is drawn on them. Workspace text stays neutral and the power button red (`error`). The "container" roles stay the
-pale pinks Caelestia generates from `ea76cb`.
-
 !!! warning "Coexisting with Stylix"
-    Left at their defaults, the Caelestia CLI rewrites `gtk.css`, the Hyprland colours,
-    `btop.conf` and terminal colour sequences on **every** scheme change, colliding with
-    Stylix's read-only symlinks. All `cli.settings.theme.enable*` flags are therefore
-    `false` in `modules/home/caelestia.nix`: Caelestia only themes its own UI.
+    Caelestia 1.0 reads shared configuration in `~/.config/caelestia/config.json`
+    rather than `cli.json`. All built-in theme targets (`theme.targets.*`)
+    are disabled there so that Stylix alone manages external applications.
+    The shell still uses `shell.json` for its own settings.
 
-    Regression check: `~/.config/gtk-3.0/gtk.css` and `~/.config/btop/btop.conf` must stay
-    symlinks into `/nix/store`. If either became a regular file, an `enable*` was missed.
+    After rebuilding, check that the active scheme is `catppuccin/latte/light`,
+    its three accent colours are `ea76cb` in `scheme.json`, and
+    `~/.config/gtk-3.0/gtk.css` and `~/.config/btop/btop.conf` remain symlinks into
+    `/nix/store`.
 
 ## Keybinds
 
@@ -82,7 +84,7 @@ Caelestia uses its own `pam.d/passwd` (`pam_faillock` + `pam_unix`) via
 
 ## Wallpaper
 
-`paths.wallpaperDir` points at `~/Pictures/Wallpapers`, populated by `home.file` from
+`paths.wallpapersDir` points at `~/Pictures/Wallpapers`, populated by `home.file` from
 `dotfiles/wallpaper/`. Initial selection, once the session is up:
 
 ```sh
