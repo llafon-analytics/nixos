@@ -6,6 +6,27 @@
   supports CUDA is built with it, Home Manager included; the CPU-only exceptions are temporary
   fixes (`thunderbird-onnx-cpu`, `obs-backgroundremoval-cpu`).
 
+### `nvidia-open` kernel module patch (NVIDIA PR #1542)
+
+The open kernel module is rebuilt with
+`modules/nixos/hardware/patches/nvidia-open-dev-memory-table.patch` (commit `4e49e2a9` of
+[NVIDIA/open-gpu-kernel-modules#1542](https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1542),
+not merged). Without it, a failed GPU memory mapping (`NVRM: intermapRegisterDmaMapping: Failed to
+insert new mapping node`, common under Proton) corrupts an internal driver table: the whole system
+freezes or the driver crashes when the game exits
+([#1540](https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1540)). The patch prevents the
+freeze, not the mapping failure itself.
+
+- Only the `open` subpackage changes (`overrideAttrs` in `passthru`); the userspace libraries keep
+  the same derivation.
+- The patch is applied only to the versions listed in `devMemoryTableFixVersions` (checked by hand:
+  bug present, patch applies). Any other version prints an evaluation warning and stays unpatched:
+  check whether the new version ships the fix, otherwise add it to the list.
+- Temporary fix `nvidia-open-dev-memory-table`; `temp-fixes check nvidia-open-dev-memory-table`
+  succeeds once the patch no longer applies to the selected driver's sources.
+- Rollback: pick the previous generation at boot, or remove the patch (see
+  [Rollback](../operations/rollback.md)).
+
 ## Discord and Discord Canary NVENC
 
 Both hosts install Discord and Discord Canary with Vencord through

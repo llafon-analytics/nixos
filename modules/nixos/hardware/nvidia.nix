@@ -1,4 +1,33 @@
-{ config, ... }:
+{ config, lib, ... }:
+let
+  driver = config.boot.kernelPackages.nvidiaPackages.production;
+
+  # TEMP-FIX(nvidia-open-dev-memory-table): open-gpu-kernel-modules PR #1542 (commit 4e49e2a9).
+  # On a failed DMA mapping insert, 620.x unlinks a VirtualMemory that still has live mappings
+  # from DevMemoryTable; the next walk of that tree can loop forever under the RM API lock and
+  # freeze the whole desktop (NVIDIA/open-gpu-kernel-modules#1540). The patch only keeps the
+  # tree consistent: the mapping failure itself still happens.
+  # Applied only to versions checked by hand (bug present, patch applies cleanly), so that a
+  # driver that ships the fix is never patched twice; any other version gets a warning instead.
+  devMemoryTableFixVersions = [ "620.73.04" ];
+
+  patchedDriver =
+    if lib.elem driver.version devMemoryTableFixVersions then
+      # Only the open kernel module is rebuilt: passthru is not part of the userspace derivation.
+      driver.overrideAttrs (old: {
+        passthru = old.passthru // {
+          open = old.passthru.open.overrideAttrs (oldOpen: {
+            patches = (oldOpen.patches or [ ]) ++ [ ./patches/nvidia-open-dev-memory-table.patch ];
+          });
+        };
+      })
+    else
+      lib.warn (
+        "nvidia.nix: driver ${driver.version} is not in devMemoryTableFixVersions, the "
+        + "open-gpu-kernel-modules PR #1542 patch is NOT applied. Check whether this version "
+        + "still needs it (see temp-fix nvidia-open-dev-memory-table)."
+      ) driver;
+in
 {
   nixpkgs.config.cudaSupport = true;
   # Enable OpenGL
@@ -36,7 +65,8 @@
     # accessible via `nvidia-settings`.
     nvidiaSettings = true;
 
-    # Production branch of the NVIDIA driver, built for the selected kernel.
-    package = config.boot.kernelPackages.nvidiaPackages.production;
+    # Production branch of the NVIDIA driver, built for the selected kernel
+    # (open module patched above, see TEMP-FIX(nvidia-open-dev-memory-table)).
+    package = patchedDriver;
   };
 }

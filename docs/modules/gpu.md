@@ -17,6 +17,28 @@
   Home Manager. Les exceptions CPU sont des fix temporaires (`thunderbird-onnx-cpu`,
   `obs-backgroundremoval-cpu`).
 
+### Patch du module noyau `nvidia-open` (PR NVIDIA #1542)
+
+Le module noyau ouvert est reconstruit avec
+`modules/nixos/hardware/patches/nvidia-open-dev-memory-table.patch` (commit `4e49e2a9` de
+[NVIDIA/open-gpu-kernel-modules#1542](https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1542),
+non fusionnée). Sans lui, un échec de mapping mémoire GPU (`NVRM: intermapRegisterDmaMapping: Failed
+to insert new mapping node`, fréquent sous Proton) corrompt une table interne du pilote : le système
+entier gèle ou le pilote plante à la fermeture du jeu
+([#1540](https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1540)). Le patch empêche le gel,
+pas l'échec de mapping lui-même.
+
+- Seul le sous-paquet `open` change (`overrideAttrs` dans `passthru`) ; les bibliothèques userspace
+  gardent la même dérivation.
+- Le patch n'est appliqué qu'aux versions listées dans `devMemoryTableFixVersions` (vérifiées à la
+  main : bug présent, patch applicable). Pour une autre version, l'évaluation affiche un
+  avertissement et le pilote reste non patché : vérifier si la nouvelle version contient le correctif,
+  sinon l'ajouter à la liste.
+- Fix temporaire `nvidia-open-dev-memory-table` ; `temp-fixes check nvidia-open-dev-memory-table`
+  réussit quand le patch ne s'applique plus aux sources du pilote sélectionné.
+- Retour arrière : choisir la génération précédente au démarrage, ou retirer le patch (voir
+  [Rollback](../operations/rollback.md)).
+
 ## Discord et Discord Canary NVENC
 
 Les deux hosts installent Discord et Discord Canary avec Vencord via

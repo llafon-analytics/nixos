@@ -245,3 +245,17 @@ upstream = "https://github.com/NixOS/nixpkgs/issues/587050"
 added = 2026-12-06
 review_after = 2026-12-20
 history = ["2026-12-06 : créé, Discord 1.0.171 ne démarrait plus. Même patch que nixpkgs#596428, pas encore dans nixpkgs-unstable (canal en retard sur le commit de fusion)."]
+
+[[fix]]
+id = "nvidia-open-dev-memory-table"
+title = "Module noyau nvidia-open patché (open-gpu-kernel-modules PR #1542)"
+status = "active"
+hosts = ["desktop"]
+files = ["modules/nixos/hardware/nvidia.nix"]
+reason = "Freezes complets du système sous Proton (VODKA, GE-Proton) avec le pilote 620.73.04 : après « NVRM: intermapRegisterDmaMapping: Failed to insert new mapping node », le chemin d'erreur retire de DevMemoryTable un VirtualMemory qui a encore des mappings ; le parcours suivant de l'arbre boucle sous le verrou RM API (gel sans oops) ou déréférence NULL dans btreeUnlink. Le patch (commit 4e49e2a9, versionné dans modules/nixos/hardware/patches/) empêche la corruption de l'arbre, pas l'échec de mapping lui-même (voir PR #1532). Appliqué seulement aux versions de devMemoryTableFixVersions (bug présent et patch qui s'applique vérifiés à la main) ; une autre version produit un avertissement à l'évaluation."
+removal_condition = "Le pilote sélectionné (nvidiaPackages.production) contient le correctif : le patch ne s'applique plus à ses sources. Au 2026-12-23, la PR #1542 est ouverte et 620.85.02 / 621.73.07 ont toujours le bug. Si le pilote change de version sans contenir le correctif, ajouter la version à devMemoryTableFixVersions après vérification."
+removal_test = "src=$(nix build --no-link --print-out-paths --impure --expr '(builtins.getFlake (toString ./.)).nixosConfigurations.desktop.config.hardware.nvidia.package.open.src') && command -v patch >/dev/null && ! patch -p1 -f -s --dry-run -d \"$src\" < modules/nixos/hardware/patches/nvidia-open-dev-memory-table.patch >/dev/null 2>&1"
+upstream = "https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1542"
+added = 2026-12-23
+review_after = 2027-02-03
+history = ["2026-12-23 : créé après des freezes sous VODKA/GE-Proton (NVIDIA/open-gpu-kernel-modules#1540, skuza-oss/vodka#4532). PR #1542 non fusionnée ; patch vérifié sur 620.73.04 (s'applique sans décalage)."]
